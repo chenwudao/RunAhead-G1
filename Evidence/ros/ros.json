@@ -1,0 +1,59 @@
+[
+  {
+    "case": "150052",
+    "domain": "93",
+    "ros": "humble",
+    "frames": 221,
+    "rtf": 0.999929680058364,
+    "status": "finish",
+    "start_service": "start",
+    "joint_states": {
+      "received": 221,
+      "error": 0.0,
+      "hz": 50.00745223555077
+    },
+    "targets": {
+      "received": 221,
+      "error": 0.0,
+      "hz": 50.00839892196449
+    }
+  },
+  {
+    "case": "150022",
+    "domain": "93",
+    "ros": "humble",
+    "frames": 223,
+    "rtf": 0.9999390720980856,
+    "status": "finish",
+    "start_service": "start",
+    "joint_states": {
+      "received": 223,
+      "error": 0.0,
+      "hz": 50.00829923767867
+    },
+    "targets": {
+      "received": 223,
+      "error": 0.0,
+      "hz": 50.008240490772856
+    }
+  },
+  {
+    "case": "150003",
+    "domain": "93",
+    "ros": "humble",
+    "frames": 131,
+    "rtf": 0.9998526320258642,
+    "status": "fall",
+    "start_service": "start",
+    "joint_states": {
+      "received": 131,
+      "error": 0.0,
+      "hz": 49.99881975862928
+    },
+    "targets": {
+      "received": 131,
+      "error": 0.0,
+      "hz": 50.005125813887034
+    }
+  }
+]

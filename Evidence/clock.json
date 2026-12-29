@@ -1,0 +1,15 @@
+{
+  "flagged_runs": 85,
+  "excluded_courses": 64,
+  "remaining": 36,
+  "max_ms": 67.91194500000053,
+  "tick_max": 21.174321,
+  "finishes": {
+    "full": 15,
+    "stock": 14,
+    "physics": 15,
+    "no_ppo": 12,
+    "no_mpc": 15,
+    "bank": 12
+  }
+}

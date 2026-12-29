@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.pt binary
+*.npy binary
+*.npz binary
+*.mp4 binary
+*.png binary
+# These records are bound to hashes computed before export.
+Evidence/** -text
+

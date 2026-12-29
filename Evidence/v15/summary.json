@@ -1,0 +1,303 @@
+{
+  "v": 15,
+  "frames": 255967,
+  "error": 0,
+  "results": {
+    "v15": {
+      "outcome": {
+        "finish": 249,
+        "fall": 215,
+        "off": 36
+      },
+      "minrtf": 0.9995965245464626,
+      "maxgap": 26.384127,
+      "unreached": 66,
+      "push": {
+        "n": 535,
+        "under": 493,
+        "missing": 10,
+        "ms": [
+          59.8524,
+          198.8012,
+          301.4
+        ]
+      },
+      "wet": {
+        "n": 199,
+        "under": 180,
+        "missing": 17,
+        "ms": [
+          53.2993,
+          64.014,
+          186.8623
+        ]
+      },
+      "steps": [
+        442,
+        413,
+        318
+      ],
+      "by_scene": {
+        "hill": {
+          "finish": 32,
+          "fall": 13,
+          "off": 5
+        },
+        "load": {
+          "fall": 4,
+          "finish": 45,
+          "off": 1
+        },
+        "mixed": {
+          "fall": 137,
+          "off": 8,
+          "finish": 5
+        },
+        "persistent": {
+          "finish": 16,
+          "fall": 20,
+          "off": 14
+        },
+        "push": {
+          "finish": 30,
+          "fall": 16,
+          "off": 4
+        },
+        "ridge": {
+          "fall": 15,
+          "finish": 35
+        },
+        "swing": {
+          "finish": 39,
+          "fall": 7,
+          "off": 4
+        },
+        "wet": {
+          "finish": 47,
+          "fall": 3
+        }
+      },
+      "persistent": {
+        "finish": 67,
+        "fall": 149,
+        "off": 31
+      }
+    },
+    "v5": {
+      "outcome": {
+        "finish": 227,
+        "off": 44,
+        "fall": 229
+      },
+      "minrtf": 0.9996176813929126,
+      "maxgap": 32.300392,
+      "unreached": 60,
+      "push": {
+        "n": 540,
+        "under": 405,
+        "missing": 28,
+        "ms": [
+          80.0611,
+          299.7507,
+          739.8228
+        ]
+      },
+      "wet": {
+        "n": 200,
+        "under": 108,
+        "missing": 60,
+        "ms": [
+          80.4748,
+          216.9252,
+          527.4805
+        ]
+      },
+      "steps": [
+        447,
+        414,
+        330
+      ],
+      "by_scene": {
+        "hill": {
+          "finish": 31,
+          "off": 5,
+          "fall": 14
+        },
+        "load": {
+          "off": 3,
+          "finish": 40,
+          "fall": 7
+        },
+        "mixed": {
+          "fall": 137,
+          "off": 7,
+          "finish": 6
+        },
+        "persistent": {
+          "finish": 12,
+          "fall": 24,
+          "off": 14
+        },
+        "push": {
+          "finish": 22,
+          "fall": 18,
+          "off": 10
+        },
+        "ridge": {
+          "finish": 30,
+          "fall": 18,
+          "off": 2
+        },
+        "swing": {
+          "finish": 39,
+          "fall": 8,
+          "off": 3
+        },
+        "wet": {
+          "finish": 47,
+          "fall": 3
+        }
+      },
+      "persistent": {
+        "finish": 62,
+        "off": 39,
+        "fall": 149
+      }
+    },
+    "v14": {
+      "outcome": {
+        "finish": 236,
+        "fall": 233,
+        "off": 31
+      },
+      "minrtf": 0.999774556063702,
+      "maxgap": 30.217666,
+      "unreached": 62,
+      "push": {
+        "n": 538,
+        "under": 433,
+        "missing": 24,
+        "ms": [
+          59.9603,
+          299.3353,
+          600.1756
+        ]
+      },
+      "wet": {
+        "n": 200,
+        "under": 140,
+        "missing": 51,
+        "ms": [
+          54.5816,
+          175.5917,
+          201.1874
+        ]
+      },
+      "steps": [
+        445,
+        414,
+        317
+      ],
+      "by_scene": {
+        "hill": {
+          "finish": 34,
+          "off": 3,
+          "fall": 13
+        },
+        "load": {
+          "finish": 39,
+          "off": 1,
+          "fall": 10
+        },
+        "mixed": {
+          "fall": 139,
+          "off": 5,
+          "finish": 6
+        },
+        "persistent": {
+          "finish": 19,
+          "fall": 22,
+          "off": 9
+        },
+        "push": {
+          "finish": 24,
+          "off": 10,
+          "fall": 16
+        },
+        "ridge": {
+          "finish": 32,
+          "fall": 17,
+          "off": 1
+        },
+        "swing": {
+          "finish": 40,
+          "fall": 8,
+          "off": 2
+        },
+        "wet": {
+          "finish": 42,
+          "fall": 8
+        }
+      },
+      "persistent": {
+        "finish": 62,
+        "fall": 158,
+        "off": 29
+      }
+    }
+  },
+  "compare": {
+    "v5": {
+      "wins": 49,
+      "loss": 27,
+      "p": 0.015440262020906361,
+      "both": 200,
+      "speeds": [
+        3.555476544965666,
+        3.5789379501632856
+      ]
+    },
+    "v14": {
+      "wins": 44,
+      "loss": 31,
+      "p": 0.1654279417242567,
+      "both": 205,
+      "speeds": [
+        3.5579468043563143,
+        3.5574065638489403
+      ]
+    }
+  },
+  "matched": {
+    "0": [
+      437,
+      1.20263,
+      1.17165,
+      1.16011
+    ],
+    "200": [
+      407,
+      1.25524,
+      1.23712,
+      1.22575
+    ],
+    "400": [
+      325,
+      0.65453,
+      0.70417,
+      0.68753
+    ],
+    "600": [
+      269,
+      0.24548,
+      0.25059,
+      0.24271
+    ],
+    "800": [
+      230,
+      0.2658,
+      0.2911,
+      0.30359
+    ]
+  }
+}
