@@ -1,6 +1,12 @@
 # RunAhead G1
 
-**宇树 G1 在负重、坡面与突发侧推下的奔跑恢复实验** · [English](#english-overview)
+[中文](#zh) · [English](#english-overview)
+
+RunAhead studies how a running Unitree G1 recovers from a sideways push on slopes and under moving loads. Compare 500 paired MuJoCo courses or replay 21 joint traces without a GPU.
+
+<a id="zh"></a>
+
+**宇树 G1 在负重、坡面与突发侧推下的奔跑恢复实验**
 
 [演示视频](demo/Demo.mp4) · [离线关节监测页](demo/JointMonitor.html) · [500 条配对成绩](Evidence/v15/pairs.csv) · [消融数据](Evidence/scores.csv) · [复现指南](REPRODUCE.md)
 
@@ -18,7 +24,7 @@ cd RunAhead-G1
 python verify.py
 ```
 
-用 Python 3.10 及以上版本的标准库即可复核成绩、配对关系和 ROS 记录。下载后用浏览器打开 `demo/JointMonitor.html` 可以切换 21 个关节，拖动时间轴对比目标角和实际角。视频使用 ROS 2 实测记录，以半速回放。
+复核脚本只用标准库，建议使用 **Python 3.12**。在 Windows 上用 Python 3.12.14 已通过完整检查。Python 3.11.9 下有 4 个速度值的末位差异小于 10⁻¹⁵ m/s，足以触发 `scores.json` 的严格相等检查，完赛、跌倒与出界计数一致。这是离线成绩核对，仿真环境另见复现指南。下载后用浏览器打开 `demo/JointMonitor.html` 可以切换 21 个关节，拖动时间轴对比目标角和实际角。视频使用 ROS 2 实测记录，以半速回放。
 
 ## 同场盲测
 
@@ -64,7 +70,46 @@ bash demo15.sh ros 150052
 
 ## English overview
 
-RunAhead is a simulation study of running recovery on a 21-actuator Unitree G1. It couples a pretrained running policy with asynchronous contact MPC, SuperMimic dynamics ranking, and a bounded PPO residual. It includes a ROS 2 Humble monitoring bridge, paired results from 500 held-out courses, and 600 additional ablation trials. The benchmark is project-specific. V15 finished 249/500 courses versus 227/500 for V5, but only 5/150 composite courses. The ablation does not establish a benefit from neural ranking over physics-only candidate selection. Run `python verify.py` to audit the released tables without a GPU.
+RunAhead combines a pretrained running policy, asynchronous contact MPC, SuperMimic dynamics ranking and a bounded PPO residual. The controller uses body, joint and foot observations. It has no access to course IDs, future pushes or the true friction and payload parameters. These results come from a project-specific simulation benchmark.
+
+[Watch the demo](demo/Demo.mp4) · [Joint monitor](demo/JointMonitor.html) · [Paired outcomes](Evidence/v15/pairs.csv) · [Ablations](Evidence/scores.csv) · [Reproduction](REPRODUCE.md)
+
+### Verify the released data
+
+Use Python 3.12. The standard-library audit passed on Windows with 3.12.14. It checks existing results without integrating the physics again. With Python 3.11.9, four speeds differed by less than 10⁻¹⁵ m/s, enough to fail the exact `scores.json` comparison even though the outcome counts agreed.
+
+```bash
+git clone https://github.com/chenwudao/RunAhead-G1.git
+cd RunAhead-G1
+python verify.py
+```
+
+Expect `PASS: 500 paired courses, 600 ablation runs, 575 ROS frames`. Open the downloaded `demo/JointMonitor.html` in a browser to compare target and measured angles for all 21 joints.
+
+### Read the benchmark
+
+| Controller | Finished / 500 | Fell | Left the course | New plan used within 100 ms |
+| --- | ---: | ---: | ---: | ---: |
+| V5 | 227 | 229 | 44 | 513 / 740 |
+| V14 | 236 | 233 | 31 | 573 / 738 |
+| V15 | 249 | 215 | 36 | 673 / 734 |
+
+V15 finished 22 more courses than V5. On their 200 shared finishes it ran slightly slower (3.555 vs. 3.579 m/s). The paired test gave *p* = 0.01544, above the predefined 0.01 threshold for replacing V5. Only 5 of 150 composite courses ended in a V15 finish. The response denominators count disturbances, which vary because a fall can end a run early.
+
+A **separate** experiment compared six configurations on 100 courses each. Full V15 finished 52, physics-based selection finished 53, and disabling both residual PPO and online MPC yielded 42. A [clock check](Evidence/clock.json) flagged 85 runs. On the 36 courses that passed timing checks for all configurations, both full V15 and physics-based selection finished 15. The comparison does not establish a gain from neural ranking.
+
+### Run the simulation on Linux or WSL2
+
+Review the [environment and CPU affinity requirements](REPRODUCE.md) and [upstream components](THIRD_PARTY.md) first. The original simulation used Python 3.10 and one RTX 5090. The optional ROS 2 Humble bridge launches and monitors the simulator. Control remains inside the simulation process.
+
+```bash
+cd engine
+bash install15.sh
+bash prepare15.sh
+bash demo15.sh sim 150022
+# Optional, with ROS 2 Humble installed
+bash demo15.sh ros 150052
+```
 
 ## License
 
